@@ -1,0 +1,39 @@
+﻿@model IEnumerable<RestaurantApp.Models.DetaliiComanda>
+@{
+    ViewData["Title"] = "Detalii Comenzi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Detalii Comenzi</h4>
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Adaugă Detaliu</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Comandă</th><th>Produs</th><th class="text-center">Cantitate</th><th>Preț Unitar</th><th>Subtotal</th><th>Mențiuni</th><th class="text-center">Acțiuni</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong>@d.Comanda?.NumarComanda</strong></td>
+                        <td>@d.Produs?.Nume</td>
+                        <td class="text-center">@d.Cantitate</td>
+                        <td>@d.PretUnitar.ToString("N2") lei</td>
+                        <td><strong>@((d.Cantitate * d.PretUnitar).ToString("N2")) lei</strong></td>
+                        <td class="text-muted small">@(d.MentiuniSpeciale ?? "—")</td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
+                                <a asp-action="Delete" asp-route-id="@d.Id" class="btn btn-outline-danger"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

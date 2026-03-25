@@ -1,0 +1,69 @@
+﻿@model RestaurantApp.Models.Masa
+@{
+    ViewData["Title"] = "Detalii Masă";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-chair me-2"></i>Masa @Model.NumarMasa</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Număr</dt>
+                    <dd class="col-sm-7">@Model.NumarMasa</dd>
+                    <dt class="col-sm-5">Zona</dt>
+                    <dd class="col-sm-7">@Model.Zona</dd>
+                    <dt class="col-sm-5">Capacitate</dt>
+                    <dd class="col-sm-7">@Model.Capacitate locuri</dd>
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        @{
+                            string bc = Model.Status switch { "Libera" => "success", "Ocupata" => "danger", "Rezervata" => "warning", _ => "secondary" };
+                        }
+                        <span class="badge bg-@bc">@Model.Status</span>
+                    </dd>
+                    <dt class="col-sm-5">Observații</dt>
+                    <dd class="col-sm-7">@(Model.Observatii ?? "—")</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Editează</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Șterge</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto">Înapoi</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-receipt me-2"></i>Istoricul Comenzilor</div>
+            <div class="card-body p-0">
+                @if (Model.Comenzi.Any())
+                {
+                    <table class="table table-hover mb-0">
+                        <thead><tr><th>Nr. Comandă</th><th>Ospătar</th><th>Data</th><th>Status</th></tr></thead>
+                        <tbody>
+                            @foreach (var c in Model.Comenzi.OrderByDescending(x => x.DataComanda))
+                            {
+                                <tr>
+                                    <td><strong>@c.NumarComanda</strong></td>
+                                    <td>@c.Angajat?.Prenume @c.Angajat?.Nume</td>
+                                    <td>@c.DataComanda.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td><span class="badge bg-secondary">@c.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+
+                    <div class="text-center py-4 text-muted"><p>Nu există comenzi pentru această masă.</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}

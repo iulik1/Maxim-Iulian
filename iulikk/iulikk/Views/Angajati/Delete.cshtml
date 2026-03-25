@@ -1,0 +1,33 @@
+﻿@model RestaurantApp.Models.Angajat
+@{
+    ViewData["Title"] = "Șterge Angajat";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white"><i class="fas fa-exclamation-triangle me-2"></i>Confirmare Ștergere</div>
+            <div class="card-body p-4">
+                <p>Ești sigur că vrei să ștergi angajatul <strong>@Model.Prenume @Model.Nume</strong>?</p>
+                @if (Model.Comenzi.Any())
+                {
+                    <div class="alert alert-warning"><i class="fas fa-warning me-2"></i>Atenție! Angajatul are <strong>@Model.Comenzi.Count() comenzi</strong> asociate.</div>
+                }
+                <dl class="row">
+                    <dt class="col-sm-4">Nume</dt>
+                    <dd class="col-sm-8">@Model.Prenume @Model.Nume</dd>
+                    <dt class="col-sm-4">Funcție</dt>
+                    <dd class="col-sm-8">@Model.Functie</dd>
+                    <dt class="col-sm-4">CNP</dt>
+                    <dd class="col-sm-8">@Model.CNP</dd>
+                </dl>
+                <form asp-action="Delete">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-2"></i>Da, șterge!</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-times me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

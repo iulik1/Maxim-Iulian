@@ -1,0 +1,62 @@
+﻿@model RestaurantApp.Models.Masa
+@{
+    ViewData["Title"] = "Editează Masă";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-edit me-2"></i>Editează Masa @Model.NumarMasa</div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="NumarMasa" class="form-label">Numărul Mesei *</label>
+                            <input asp-for="NumarMasa" class="form-control" type="number" />
+                            <span asp-validation-for="NumarMasa" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Capacitate" class="form-label">Capacitate *</label>
+                            <input asp-for="Capacitate" class="form-control" type="number" />
+                            <span asp-validation-for="Capacitate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Zona" class="form-label">Zona *</label>
+                            <select asp-for="Zona" class="form-select">
+                                <option>Interior</option>
+                                <option>Terasă</option>
+                                <option>VIP</option>
+                                <option>Bar</option>
+                                <option>Grădină</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Status" class="form-label">Status *</label>
+                            <select asp-for="Status" class="form-select">
+                                <option>Libera</option>
+                                <option>Ocupata</option>
+                                <option>Rezervata</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Observatii" class="form-label">Observații</label>
+                            <textarea asp-for="Observatii" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Actualizează</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

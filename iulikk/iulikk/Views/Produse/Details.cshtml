@@ -1,0 +1,35 @@
+﻿@model RestaurantApp.Models.Produs
+@{
+    ViewData["Title"] = "Detalii Produs";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-utensils me-2"></i>@Model.Nume</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Categorie</dt>
+                    <dd class="col-sm-8">@Model.Categorie?.Nume</dd>
+                    <dt class="col-sm-4">Furnizor</dt>
+                    <dd class="col-sm-8">@Model.Furnizor?.NumeFirma</dd>
+                    <dt class="col-sm-4">Descriere</dt>
+                    <dd class="col-sm-8">@(Model.Descriere ?? "—")</dd>
+                    <dt class="col-sm-4">Preț</dt>
+                    <dd class="col-sm-8"><strong style="color:var(--primary);font-size:1.2em">@Model.Pret.ToString("N2") lei</strong></dd>
+                    <dt class="col-sm-4">Unitate Măsură</dt>
+                    <dd class="col-sm-8">@Model.UnitateMasura</dd>
+                    <dt class="col-sm-4">Gramaj</dt>
+                    <dd class="col-sm-8">@(Model.Gramaj.HasValue? Model.Gramaj + " g" : "—")</dd>
+                    <dt class="col-sm-4">Disponibil</dt>
+                    <dd class="col-sm-8"><span class="badge bg-@(Model.EsteDisponibil ? "success" : "danger")">@(Model.EsteDisponibil ? "Da" : "Nu")</span></dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Editează</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Șterge</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto"><i class="fas fa-arrow-left me-1"></i>Înapoi</a>
+            </div>
+        </div>
+    </div>
+</div>

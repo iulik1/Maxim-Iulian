@@ -1,0 +1,39 @@
+﻿@model RestaurantApp.Models.DetaliiComanda
+@{
+    ViewData["Title"] = "Detalii Produs Comandat";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-utensils me-2"></i>Detaliu Comandă</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Comandă</dt>
+                    <dd class="col-sm-8"><strong>@Model.Comanda?.NumarComanda</strong></dd>
+                    <dt class="col-sm-4">Masă</dt>
+                    <dd class="col-sm-8">Masa @Model.Comanda?.Masa?.NumarMasa</dd>
+                    <dt class="col-sm-4">Produs</dt>
+                    <dd class="col-sm-8"><strong>@Model.Produs?.Nume</strong></dd>
+                    <dt class="col-sm-4">Categorie</dt>
+                    <dd class="col-sm-8">@Model.Produs?.Categorie?.Nume</dd>
+                    <dt class="col-sm-4">Cantitate</dt>
+                    <dd class="col-sm-8">@Model.Cantitate</dd>
+                    <dt class="col-sm-4">Preț Unitar</dt>
+                    <dd class="col-sm-8">@Model.PretUnitar.ToString("N2") lei</dd>
+                    <dt class="col-sm-4">Subtotal</dt>
+                    <dd class="col-sm-8"><strong style="color:var(--primary);font-size:1.1em">@((Model.Cantitate * Model.PretUnitar).ToString("N2")) lei</strong></dd>
+                    <dt class="col-sm-4">Mențiuni</dt>
+                    <dd class="col-sm-8">@(Model.MentiuniSpeciale ?? "—")</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Editează</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Șterge</a>
+                <a asp-controller="Comenzi" asp-action="Details" asp-route-id="@Model.ComandaId" class="btn btn-outline-secondary btn-sm ms-auto">
+                    <i class="fas fa-arrow-left me-1"></i>Înapoi la Comandă
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

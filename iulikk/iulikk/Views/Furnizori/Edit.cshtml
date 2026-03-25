@@ -1,0 +1,61 @@
+﻿@model RestaurantApp.Models.Furnizor
+@{
+    ViewData["Title"] = "Editează Furnizor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-edit me-2"></i>Editează: <strong>@Model.NumeFirma</strong></div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label asp-for="NumeFirma" class="form-label">Numele Firmei *</label>
+                            <input asp-for="NumeFirma" class="form-control" />
+                            <span asp-validation-for="NumeFirma" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="CodFiscal" class="form-label">Cod Fiscal *</label>
+                            <input asp-for="CodFiscal" class="form-control" />
+                            <span asp-validation-for="CodFiscal" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Telefon" class="form-label">Telefon *</label>
+                            <input asp-for="Telefon" class="form-control" />
+                            <span asp-validation-for="Telefon" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label">Email *</label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Adresa" class="form-label">Adresă *</label>
+                            <input asp-for="Adresa" class="form-control" />
+                            <span asp-validation-for="Adresa" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input asp-for="EsteActiv" class="form-check-input" type="checkbox" />
+                                <label asp-for="EsteActiv" class="form-check-label">Furnizor activ</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Actualizează</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

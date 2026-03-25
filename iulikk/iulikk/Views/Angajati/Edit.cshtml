@@ -1,0 +1,76 @@
+﻿@model RestaurantApp.Models.Angajat
+@{
+    ViewData["Title"] = "Editează Angajat";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-edit me-2"></i>Editează: <strong>@Model.Prenume @Model.Nume</strong></div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nume" class="form-label">Nume *</label>
+                            <input asp-for="Nume" class="form-control" />
+                            <span asp-validation-for="Nume" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Prenume" class="form-label">Prenume *</label>
+                            <input asp-for="Prenume" class="form-control" />
+                            <span asp-validation-for="Prenume" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CNP" class="form-label">CNP *</label>
+                            <input asp-for="CNP" class="form-control" maxlength="13" />
+                            <span asp-validation-for="CNP" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Functie" class="form-label">Funcție *</label>
+                            <select asp-for="Functie" class="form-select">
+                                <option>Manager</option>
+                                <option>Ospătar</option>
+                                <option>Bucătar</option>
+                                <option>Ajutor bucătar</option>
+                                <option>Barman</option>
+                                <option>Casier</option>
+                                <option>Curățenie</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Salariu" class="form-label">Salariu (lei) *</label>
+                            <div class="input-group">
+                                <input asp-for="Salariu" class="form-control" type="number" step="0.01" />
+                                <span class="input-group-text">lei</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Telefon" class="form-label">Telefon *</label>
+                            <input asp-for="Telefon" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DataAngajarii" class="form-label">Data Angajării *</label>
+                            <input asp-for="DataAngajarii" class="form-control" type="date" />
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Actualizează</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

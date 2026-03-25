@@ -1,0 +1,67 @@
+﻿@model RestaurantApp.Models.Comanda
+@{
+    ViewData["Title"] = "Comandă Nouă";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-receipt me-2"></i>Plasează Comandă Nouă</div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="MasaId" class="form-label">Masă *</label>
+                            <select asp-for="MasaId" asp-items="@ViewBag.MasaId" class="form-select">
+                                <option value="">Selectează masa liberă...</option>
+                            </select>
+                            <span asp-validation-for="MasaId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AngajatId" class="form-label">Ospătar *</label>
+                            <select asp-for="AngajatId" asp-items="@ViewBag.AngajatId" class="form-select">
+                                <option value="">Selectează ospătarul...</option>
+                            </select>
+                            <span asp-validation-for="AngajatId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ModPlata" class="form-label">Mod Plată *</label>
+                            <select asp-for="ModPlata" class="form-select">
+                                <option value="">Selectează...</option>
+                                <option>Cash</option>
+                                <option>Card</option>
+                                <option>Online</option>
+                            </select>
+                            <span asp-validation-for="ModPlata" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Reducere" class="form-label">Reducere (lei)</label>
+                            <div class="input-group">
+                                <input asp-for="Reducere" class="form-control" type="number" step="0.01" min="0" placeholder="0" />
+                                <span class="input-group-text">lei</span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Observatii" class="form-label">Observații</label>
+                            <textarea asp-for="Observatii" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>Numărul comenzii și data se generează automat. După salvare poți adăuga produsele.
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Plasează Comanda</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

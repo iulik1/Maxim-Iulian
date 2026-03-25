@@ -1,0 +1,61 @@
+﻿@model RestaurantApp.Models.Categorie
+@{
+    ViewData["Title"] = "Detalii Categorie";
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-tag me-2"></i>Informații Categorie</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Nume</dt>
+                    <dd class="col-sm-8">@Model.Icoana @Model.Nume</dd>
+                    <dt class="col-sm-4">Descriere</dt>
+                    <dd class="col-sm-8">@(Model.Descriere ?? "—")</dd>
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-@(Model.EsteActiva ? "success" : "secondary")">
+                            @(Model.EsteActiva ? "Activă" : "Inactivă")
+                        </span>
+                    </dd>
+                    <dt class="col-sm-4">Produse</dt>
+                    <dd class="col-sm-8">@Model.Produse.Count()</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Editează</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Șterge</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto"><i class="fas fa-arrow-left me-1"></i>Înapoi</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-utensils me-2"></i>Produse din această categorie</div>
+            <div class="card-body p-0">
+                @if (Model.Produse.Any())
+                {
+                    <table class="table table-hover mb-0">
+                        <thead><tr><th>Produs</th><th>Preț</th><th>U.M.</th><th>Disponibil</th></tr></thead>
+                        <tbody>
+                            @foreach (var p in Model.Produse)
+                            {
+                                <tr>
+                                    <td>@p.Nume</td>
+                                    <td>@p.Pret.ToString("N2") lei</td>
+                                    <td>@p.UnitateMasura</td>
+                                    <td><span class="badge bg-@(p.EsteDisponibil ? "success" : "danger")">@(p.EsteDisponibil ? "Da" : "Nu")</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center py-4 text-muted"><i class="fas fa-inbox fa-2x mb-2"></i><p>Nu există produse în această categorie.</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

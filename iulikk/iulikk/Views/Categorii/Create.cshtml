@@ -1,0 +1,47 @@
+﻿@model RestaurantApp.Models.Categorie
+@{
+    ViewData["Title"] = "Adaugă Categorie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-plus me-2"></i>Adaugă Categorie Nouă</div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Nume" class="form-label">Nume Categorie *</label>
+                        <input asp-for="Nume" class="form-control" placeholder="ex: Aperitive, Feluri Principale..." />
+                        <span asp-validation-for="Nume" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Descriere" class="form-label">Descriere</label>
+                        <textarea asp-for="Descriere" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Descriere" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Icoana" class="form-label">Icoană (emoji)</label>
+                        <input asp-for="Icoana" class="form-control" placeholder="ex: 🥗 🍖 🍕 🍰" />
+                    </div>
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input asp-for="EsteActiva" class="form-check-input" type="checkbox" checked />
+                            <label asp-for="EsteActiva" class="form-check-label">Categorie activă</label>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Salvează</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

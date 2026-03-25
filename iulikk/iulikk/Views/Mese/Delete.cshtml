@@ -1,0 +1,31 @@
+﻿@model RestaurantApp.Models.Masa
+@{
+    ViewData["Title"] = "Șterge Masă";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white"><i class="fas fa-exclamation-triangle me-2"></i>Confirmare Ștergere</div>
+            <div class="card-body p-4">
+                <p>Ești sigur că vrei să ștergi <strong>Masa @Model.NumarMasa</strong>?</p>
+                <dl class="row">
+                    <dt class="col-sm-5">Masă</dt>
+                    <dd class="col-sm-7">@Model.NumarMasa</dd>
+                    <dt class="col-sm-5">Zona</dt>
+                    <dd class="col-sm-7">@Model.Zona</dd>
+                    <dt class="col-sm-5">Capacitate</dt>
+                    <dd class="col-sm-7">@Model.Capacitate locuri</dd>
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">@Model.Status</dd>
+                </dl>
+                <form asp-action="Delete">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-2"></i>Da, șterge!</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-times me-2"></i>Anulează</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

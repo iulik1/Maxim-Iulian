@@ -1,0 +1,67 @@
+﻿@model RestaurantApp.Models.Angajat
+@{
+    ViewData["Title"] = "Detalii Angajat";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-user me-2"></i>@Model.Prenume @Model.Nume</div>
+            <div class="card-body text-center mb-2">
+                <div style="width:80px;height:80px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:30px;margin:0 auto 15px;">
+                    @Model.Prenume?.FirstOrDefault()
+                </div>
+                <h5 class="mb-1">@Model.Prenume @Model.Nume</h5>
+                <span class="badge bg-secondary fs-6">@Model.Functie</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">CNP</dt>
+                    <dd class="col-sm-7"><code>@Model.CNP</code></dd>
+                    <dt class="col-sm-5">Telefon</dt>
+                    <dd class="col-sm-7">@Model.Telefon</dd>
+                    <dt class="col-sm-5">Email</dt>
+                    <dd class="col-sm-7">@(Model.Email ?? "—")</dd>
+                    <dt class="col-sm-5">Salariu</dt>
+                    <dd class="col-sm-7"><strong style="color:var(--primary)">@Model.Salariu.ToString("N2") lei</strong></dd>
+                    <dt class="col-sm-5">Angajat din</dt>
+                    <dd class="col-sm-7">@Model.DataAngajarii.ToString("dd.MM.yyyy")</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit me-1"></i>Editează</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash me-1"></i>Șterge</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto">Înapoi</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-receipt me-2"></i>Comenzi gestionate (@Model.Comenzi.Count())</div>
+            <div class="card-body p-0">
+                @if (Model.Comenzi.Any())
+                {
+                    <table class="table table-hover mb-0">
+                        <thead><tr><th>Nr. Comandă</th><th>Masă</th><th>Data</th><th>Status</th></tr></thead>
+                        <tbody>
+                            @foreach (var c in Model.Comenzi.OrderByDescending(x => x.DataComanda))
+                            {
+                                <tr>
+                                    <td><strong>@c.NumarComanda</strong></td>
+                                    <td>Masa @c.Masa?.NumarMasa</td>
+                                    <td>@c.DataComanda.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td><span class="badge bg-secondary">@c.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+
+                    <div class="text-center py-4 text-muted"><p>Nu există comenzi gestionate de acest angajat.</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

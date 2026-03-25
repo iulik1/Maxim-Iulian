@@ -1,0 +1,52 @@
+﻿@model IEnumerable<RestaurantApp.Models.Furnizor>
+@{
+    ViewData["Title"] = "Furnizori";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-1 fw-bold">Furnizori</h4>
+        <p class="text-muted mb-0">Partenerii și furnizorii restaurantului</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Adaugă Furnizor</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Firma</th>
+                    <th>Cod Fiscal</th>
+                    <th>Telefon</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Produse</th>
+                    <th class="text-center">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@f.Id</td>
+                        <td><strong>@f.NumeFirma</strong></td>
+                        <td><code>@f.CodFiscal</code></td>
+                        <td>@f.Telefon</td>
+                        <td>@f.Email</td>
+                        <td><span class="badge bg-@(f.EsteActiv ? "success" : "secondary")">@(f.EsteActiv ? "Activ" : "Inactiv")</span></td>
+                        <td class="text-center">@f.Produse.Count()</td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="Details" asp-route-id="@f.Id" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
+                                <a asp-action="Delete" asp-route-id="@f.Id" class="btn btn-outline-danger"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

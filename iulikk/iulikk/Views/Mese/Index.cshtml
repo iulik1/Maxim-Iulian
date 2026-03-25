@@ -1,0 +1,54 @@
+﻿@model IEnumerable<RestaurantApp.Models.Masa>
+@{
+    ViewData["Title"] = "Mese";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h4 class="mb-1 fw-bold">Plan Mese Restaurant</h4><p class="text-muted mb-0">Gestionați mesele și statusul acestora</p></div>
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Adaugă Masă</a>
+</div>
+
+<div class="d-flex gap-3 mb-4">
+    <span><span class="badge bg-success me-1">●</span>Liberă</span>
+    <span><span class="badge bg-danger me-1">●</span>Ocupată</span>
+    <span><span class="badge bg-warning me-1">●</span>Rezervată</span>
+</div>
+
+<div class="row g-3">
+    @foreach (var m in Model)
+    {
+        string borderColor = m.Status switch { "Libera" => "#27ae60", "Ocupata" => "#c0392b", "Rezervata" => "#f39c12", _ => "#999" };
+        string bgColor = m.Status switch { "Libera" => "#f0fdf4", "Ocupata" => "#fef2f2", "Rezervata" => "#fffbeb", _ => "#f9f9f9" };
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100" style="border-left:4px solid @borderColor;background:@bgColor;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h4 class="fw-bold mb-0">🪑 Masa @m.NumarMasa</h4>
+                        <span class="badge" style="background:@borderColor">@m.Status</span>
+                    </div>
+                    <p class="text-muted small mb-1"><i class="fas fa-map-marker-alt me-1"></i>@m.Zona</p>
+                    <p class="text-muted small mb-2"><i class="fas fa-users me-1"></i>@m.Capacitate locuri</p>
+                    <div class="d-flex gap-1 mb-3">
+                        @foreach (var status in new[] { "Libera", "Ocupata", "Rezervata" })
+                        {
+                            if (m.Status != status)
+                            {
+                                <form asp-action="SchimbaStatus" asp-controller="Mese" method="post">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <input type="hidden" name="status" value="@status" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm" style="font-size:11px;">@status</button>
+                                </form>
+                            }
+                        }
+                    </div>
+                    <div class="btn-group btn-group-sm w-100">
+                        <a asp-action="Details" asp-route-id="@m.Id" class="btn btn-outline-info"><i class="fas fa-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
+                        <a asp-action="Delete" asp-route-id="@m.Id" class="btn btn-outline-danger"><i class="fas fa-trash"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,35 @@
+﻿@model RestaurantApp.Models.DetaliiComanda
+@{
+    ViewData["Title"] = "Elimină Produs din Comandă";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white"><i class="fas fa-exclamation-triangle me-2"></i>Confirmare Eliminare</div>
+            <div class="card-body p-4">
+                <p>Ești sigur că vrei să elimini produsul <strong>@Model.Produs?.Nume</strong> din comanda <strong>@Model.Comanda?.NumarComanda</strong>?</p>
+                <dl class="row">
+                    <dt class="col-sm-5">Produs</dt>
+                    <dd class="col-sm-7">@Model.Produs?.Nume</dd>
+                    <dt class="col-sm-5">Cantitate</dt>
+                    <dd class="col-sm-7">@Model.Cantitate</dd>
+                    <dt class="col-sm-5">Preț Unitar</dt>
+                    <dd class="col-sm-7">@Model.PretUnitar.ToString("N2") lei</dd>
+                    <dt class="col-sm-5">Subtotal</dt>
+                    <dd class="col-sm-7"><strong>@((Model.Cantitate * Model.PretUnitar).ToString("N2")) lei</strong></dd>
+                </dl>
+                <form asp-action="Delete">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-2"></i>Da, elimină!</button>
+                        <a asp-controller="Comenzi" asp-action="Details" asp-route-id="@Model.ComandaId" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Anulează
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
